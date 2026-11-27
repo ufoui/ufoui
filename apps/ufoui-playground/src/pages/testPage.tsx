@@ -1,0 +1,168 @@
+import { ReactNode, useState } from 'react';
+import { MdContentCopy, MdContentCut, MdContentPaste, MdInbox, MdOpenInNew, MdShare, MdStar } from 'react-icons/md';
+
+import {
+    ArrowRightIcon,
+    Article,
+    Aside,
+    Badge,
+    CheckIcon,
+    Content,
+    Divider,
+    ElementDensity,
+    ElementShape,
+    Flex,
+    H1,
+    H2,
+    H3,
+    List,
+    ListItem,
+    Menu,
+    MenuItem,
+    MenuItemType,
+    MenuVariant,
+    P,
+    Section,
+} from '@ufoui/core';
+
+import { Modifiers } from '../components/modifiers/modifiers';
+
+interface Row {
+    badge?: string;
+    checked?: boolean;
+    description?: string;
+    disabled?: boolean;
+    divider?: boolean;
+    endIcon?: ReactNode;
+    icon?: ReactNode;
+    label: string;
+    shortcut?: string;
+    submenu?: boolean;
+    type?: MenuItemType;
+}
+
+const rows: Row[] = [
+    { label: 'Cut', icon: <MdContentCut />, shortcut: 'Ctrl+X' },
+    { label: 'Copy', icon: <MdContentCopy />, shortcut: 'Ctrl+C' },
+    { label: 'Paste', icon: <MdContentPaste />, shortcut: 'Ctrl+V', disabled: true, divider: true },
+    { label: 'Inbox', icon: <MdInbox />, badge: '5', type: 'option' },
+    { label: 'Starred', icon: <MdStar />, badge: '12', shortcut: 'Ctrl+S', type: 'option' },
+    { label: 'Archive', description: 'Older than 30 days', type: 'option', divider: true },
+    { label: 'Show grid', type: 'checkbox', checked: true },
+    { label: 'Show rulers', type: 'checkbox' },
+    { label: 'Share', icon: <MdShare />, description: 'Send a link to this document', submenu: true },
+    { label: 'Open in new window', endIcon: <MdOpenInNew /> },
+    { label: 'Very long label that does not fit into the menu width', description: 'And a long description too' },
+];
+
+const toTrailing = ({ shortcut, badge, endIcon, submenu }: Row) =>
+    (shortcut ?? badge ?? endIcon ?? submenu) && (
+        <>
+            {shortcut}
+            {badge && <Badge value={badge} />}
+            {submenu ? ArrowRightIcon : endIcon}
+        </>
+    );
+
+export const TestPage = () => {
+    const [density, setDensity] = useState<ElementDensity | null>(null);
+    const [shape, setShape] = useState<ElementShape | null>(null);
+    const [selected, setSelected] = useState('Inbox');
+
+    const renderItems = () =>
+        rows.flatMap(row => [
+            <ListItem
+                description={row.description}
+                disabled={row.disabled}
+                key={row.label}
+                label={row.label}
+                leading={row.type === 'checkbox' ? row.checked && CheckIcon : row.icon}
+                trailing={toTrailing(row)}
+                value={row.type === 'option' ? row.label : undefined}
+            />,
+            row.divider && <Divider key={`${row.label}-divider`} />,
+        ]);
+
+    const renderMenuItems = () =>
+        rows.flatMap(row => [
+            <MenuItem
+                badge={row.badge}
+                checked={row.checked}
+                description={row.description}
+                disabled={row.disabled}
+                endIcon={row.endIcon}
+                icon={row.icon}
+                key={row.label}
+                label={row.label}
+                onChange={() => {
+                    setSelected(row.label);
+                }}
+                selected={selected === row.label}
+                shortcut={row.shortcut}
+                type={row.type}>
+                {row.submenu && (
+                    <Menu>
+                        <MenuItem label="Email" />
+                        <MenuItem label="Copy link" />
+                    </Menu>
+                )}
+            </MenuItem>,
+            row.divider && <Divider key={`${row.label}-divider`} />,
+        ]);
+
+    const renderVariant = (variant: MenuVariant) => (
+        <Section alignItems="start" gap={12}>
+            <H2>{variant === 'expressive' ? 'Expressive' : 'Baseline'}</H2>
+            <Flex alignItems="start" gap={24}>
+                <Section alignItems="start" gap={8}>
+                    <H3>Item</H3>
+                    <List
+                        color={variant === 'expressive' ? 'surfaceContainerLow' : 'surfaceContainer'}
+                        density={density ?? undefined}
+                        elevation={variant === 'expressive' ? 3 : 2}
+                        height={variant === 'expressive' ? 528 : 536}
+                        onChange={values => {
+                            setSelected(values[0]);
+                        }}
+                        selection="single"
+                        selectionSlot="none"
+                        shape={shape ?? undefined}
+                        type="listbox"
+                        value={selected}
+                        variant={variant}
+                        width={280}>
+                        {renderItems()}
+                    </List>
+                </Section>
+                <Section alignItems="start" gap={8}>
+                    <H3>MenuItem</H3>
+                    <Menu density={density ?? undefined} docked open shape={shape ?? undefined} variant={variant}>
+                        {renderMenuItems()}
+                    </Menu>
+                </Section>
+            </Flex>
+        </Section>
+    );
+
+    return (
+        <Article direction="row" fullWidth>
+            <Content direction="col" gap={24} grow p={16}>
+                <H1>Test</H1>
+                <P>Temporary page: visual migration MenuItem → Item. Selected: {selected}</P>
+                {renderVariant('baseline')}
+                {renderVariant('expressive')}
+            </Content>
+
+            <Aside>
+                <Modifiers
+                    density={density}
+                    onChange={({ density: dn, shape: sp }) => {
+                        setDensity(dn ?? null);
+                        setShape(sp ?? null);
+                    }}
+                    shape={shape}
+                />
+            </Aside>
+        </Article>
+    );
+};

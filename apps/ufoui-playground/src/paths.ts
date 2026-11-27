@@ -16,6 +16,7 @@ export const paths = {
     iconButton: '/components/iconbutton',
     chip: '/components/chip',
     testButton: '/test/button',
+    test: '/test',
     color: '/colors',
     collapse: '/components/collapse',
     accordion: '/components/accordion',

@@ -80,6 +80,7 @@ import { RatingPage } from './pages/rating';
 import { CalendarPage } from './pages/calendarPage';
 import ColorPage from './pages/colorPage';
 import { DataTablePage } from './pages/dataTablePage';
+import { TestPage } from './pages/testPage';
 import { StatusPage } from './pages/statusPage';
 import { IconsPage } from './pages/iconsPage';
 import { FontsPage } from './pages/fontsPage';
@@ -146,4 +147,5 @@ export const appRoutes: AppRoute[] = [
     { label: 'Fonts', path: paths.fonts, component: FontsPage, icon: LuType, showInNav: true },
 
     { label: 'DataTable', path: paths.dataTable, component: DataTablePage, icon: LuLayoutGrid, showInNav: true },
+    { label: 'Test', path: paths.test, component: TestPage, icon: LuWrench, showInNav: true },
 ];
