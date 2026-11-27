@@ -3,7 +3,7 @@
     --uui-corner-round: var(--uui-corner-large);
     --uui-corner-rounded: var(--uui-corner-small);
     --uui-corner-smooth:  var(--uui-corner-extra-small);
-    --uui-list-scroll-margin: 0px;
+    --uui-list-scroll-margin: 2px;
 }
 
 .uui-list.uui-expressive {
@@ -14,15 +14,23 @@
 
 
 .uui-list.uui-smooth {
-    --uui-list-scroll-margin: var(--uui-corner-smooth);
+    --uui-list-scroll-margin: var(--uui-corner-extra-small);
 }
 
 .uui-list.uui-rounded {
-    --uui-list-scroll-margin: var(--uui-corner-rounded);
+    --uui-list-scroll-margin: 6px;
+}
+
+.uui-list.uui-expressive.uui-rounded {
+    --uui-list-scroll-margin: var(--uui-corner-medium);
 }
 
 .uui-list.uui-round {
-    --uui-list-scroll-margin: var(--uui-corner-round);
+    --uui-list-scroll-margin: var(--uui-corner-medium);
+}
+
+.uui-list.uui-expressive.uui-round {
+    --uui-list-scroll-margin: 20px;
 }
 
 .uui-list-scroll {

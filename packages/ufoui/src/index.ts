@@ -28,6 +28,7 @@ export * from './components/item/listItem';
 export * from './components/item/treeItem';
 export type { ItemMedia, ItemProps, ItemVariant } from './components/item/item';
 export * from './components/item/option';
+export * from './components/item/menuItem2';
 export * from './components/item/item.guards';
 export * from './components/switch/switch';
 export * from './components/spinner/spinner';

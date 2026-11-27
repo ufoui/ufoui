@@ -6,23 +6,27 @@ import {
     Article,
     Aside,
     Badge,
+    BorderColor,
     CheckIcon,
     Content,
     Divider,
+    ElementBorder,
     ElementDensity,
+    ElementElevation,
     ElementShape,
     Flex,
     H1,
     H2,
     H3,
     List,
-    ListItem,
     Menu,
     MenuItem,
+    MenuItem2,
     MenuItemType,
     MenuVariant,
     P,
     Section,
+    SurfaceColor,
 } from '@ufoui/core';
 
 import { Modifiers } from '../components/modifiers/modifiers';
@@ -67,11 +71,15 @@ const toTrailing = ({ shortcut, badge, endIcon, submenu }: Row) =>
 export const TestPage = () => {
     const [density, setDensity] = useState<ElementDensity | null>(null);
     const [shape, setShape] = useState<ElementShape | null>(null);
+    const [color, setColor] = useState<SurfaceColor | null>(null);
+    const [elevation, setElevation] = useState<ElementElevation | null>(null);
+    const [border, setBorder] = useState<ElementBorder | null>(null);
+    const [borderColor, setBorderColor] = useState<BorderColor | null>(null);
     const [selected, setSelected] = useState('Inbox');
 
     const renderItems = () =>
         rows.flatMap(row => [
-            <ListItem
+            <MenuItem2
                 description={row.description}
                 disabled={row.disabled}
                 key={row.label}
@@ -115,12 +123,14 @@ export const TestPage = () => {
             <H2>{variant === 'expressive' ? 'Expressive' : 'Baseline'}</H2>
             <Flex alignItems="start" gap={24}>
                 <Section alignItems="start" gap={8}>
-                    <H3>Item</H3>
+                    <H3>MenuItem2</H3>
                     <List
-                        color={variant === 'expressive' ? 'surfaceContainerLow' : 'surfaceContainer'}
                         density={density ?? undefined}
-                        elevation={variant === 'expressive' ? 3 : 2}
-                        height={variant === 'expressive' ? 528 : 536}
+                        border={border ?? undefined}
+                        borderColor={borderColor ?? undefined}
+                        color={color ?? undefined}
+                        elevation={elevation ?? undefined}
+                        height={variant === 'expressive' ? 524 : 536}
                         onChange={values => {
                             setSelected(values[0]);
                         }}
@@ -136,7 +146,16 @@ export const TestPage = () => {
                 </Section>
                 <Section alignItems="start" gap={8}>
                     <H3>MenuItem</H3>
-                    <Menu density={density ?? undefined} docked open shape={shape ?? undefined} variant={variant}>
+                    <Menu
+                        border={border ?? undefined}
+                        borderColor={borderColor ?? undefined}
+                        color={color ?? undefined}
+                        density={density ?? undefined}
+                        docked
+                        elevation={elevation ?? undefined}
+                        open
+                        shape={shape ?? undefined}
+                        variant={variant}>
                         {renderMenuItems()}
                     </Menu>
                 </Section>
@@ -155,12 +174,20 @@ export const TestPage = () => {
 
             <Aside>
                 <Modifiers
+                    border={border}
+                    borderColor={borderColor}
                     density={density}
-                    onChange={({ density: dn, shape: sp }) => {
+                    elevation={elevation}
+                    onChange={({ border: bd, borderColor: bc, density: dn, elevation: el, shape: sp, surfaceColor: sc }) => {
+                        setColor(sc ?? null);
+                        setBorder(bd ?? null);
+                        setBorderColor(bc ?? null);
                         setDensity(dn ?? null);
+                        setElevation(el ?? null);
                         setShape(sp ?? null);
                     }}
                     shape={shape}
+                    surfaceColor={color}
                 />
             </Aside>
         </Article>
