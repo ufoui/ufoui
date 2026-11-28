@@ -14,7 +14,6 @@ import {
     ElementTextPlacement,
     getColorNames,
     Grid,
-    ItemLines,
     ListSelection,
     ListSelectionMarker,
     ListSelectionScroll,
@@ -59,7 +58,6 @@ type ButtonModifiersProps = {
     open?: boolean | null;
     orientation?: ElementOrientation | null;
     labelFont?: ElementFont | null;
-    lines?: ItemLines | null;
     onChange: (mod: {
         baseColor?: BaseColor | null;
         border?: ElementBorder | null;
@@ -75,7 +73,6 @@ type ButtonModifiersProps = {
         anchored?: boolean | null;
         dockedElevation?: ElementElevation | null;
         detached?: boolean | null;
-        lines?: ItemLines | null;
         elevation?: ElementElevation | null;
         error?: boolean | null;
         filled?: boolean | null;
@@ -161,7 +158,6 @@ export const Modifiers = ({ onChange, ...props }: ButtonModifiersProps) => {
         selectionSlot,
         draggable,
         fluidMarker,
-        lines,
         borderColor,
         textColor,
         inkColor,
@@ -1194,30 +1190,6 @@ export const Modifiers = ({ onChange, ...props }: ButtonModifiersProps) => {
                         <option value="none">None</option>
                         <option value="leading">Leading</option>
                         <option value="trailing">Trailing</option>
-                    </select>
-                </>
-            )}
-            {lines !== undefined && (
-                <>
-                    <span>Lines:</span>
-                    <select
-                        onChange={e => {
-                            onChange({
-                                ...props,
-                                lines:
-                                    e.target.value === ''
-                                        ? undefined
-                                        : e.target.value === 'auto'
-                                          ? 'auto'
-                                          : (Number(e.target.value) as ItemLines),
-                            });
-                        }}
-                        value={lines ?? ''}>
-                        <option value="">Default (auto)</option>
-                        <option value="1">1</option>
-                        <option value="2">2</option>
-                        <option value="3">3</option>
-                        <option value="auto">Auto</option>
                     </select>
                 </>
             )}

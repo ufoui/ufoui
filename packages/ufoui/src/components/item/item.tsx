@@ -20,10 +20,12 @@ import {
     ControlStyle,
     createRipple,
     ElementShape,
+    ElementSize,
     getDensityClass,
     getEffects,
     getOnColorName,
     getShapeClass,
+    getSizeClass,
     mergeRefs,
     SurfaceColor,
 } from '../../utils';
@@ -37,8 +39,6 @@ import { Collapse } from '../collapse/collapse';
 export type ItemVariant = 'baseline' | 'expressive';
 
 export type ItemMedia = 'image' | 'video';
-
-export type ItemLines = 1 | 2 | 3 | 'auto';
 
 /**
  * Props for the {@link ListItem}, {@link Option} and {@link TreeItem} components.
@@ -73,9 +73,6 @@ export interface ItemProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'o
     /** Primary label text. */
     label?: string;
 
-    /** Text lines the item is sized for: fixed height for `1`, `2` and `3`, growing for `'auto'`. Default: 'auto' */
-    lines?: ItemLines;
-
     /** Type of media placed in the item slots. Adjusts their vertical padding. */
     media?: ItemMedia;
 
@@ -99,6 +96,9 @@ export interface ItemProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'o
 
     /** Corner shape of the item. Overrides the value provided by the parent `List`. */
     shape?: ElementShape;
+
+    /** Fixed item height that also limits the visible text lines. Default: none (height grows with content) */
+    size?: ElementSize;
 
     /** Trailing slot content. */
     trailing?: ReactNode;
@@ -153,7 +153,6 @@ export const Item = forwardRef<HTMLDivElement, ItemProps>(
             content,
             leading,
             trailing,
-            lines,
             media,
             value,
             disabled,
@@ -162,6 +161,7 @@ export const Item = forwardRef<HTMLDivElement, ItemProps>(
             selectionMarker,
             selectionSlot,
             shape,
+            size,
             className,
             children,
             defaultOpen,
@@ -323,7 +323,7 @@ export const Item = forwardRef<HTMLDivElement, ItemProps>(
                         finalEffects.focus?.includes('overlay') && 'uui-focus-overlay',
                         finalEffects.hover?.includes('overlay') && 'uui-hover-overlay',
                         finalEffects.pressed?.includes('overlay') && 'uui-pressed-overlay',
-                        lines && lines !== 'auto' && `uui-lines-${lines}`,
+                        getSizeClass(size),
                         media && `uui-media-${media}`,
                         selected && 'uui-selected',
                         finalDisabled && 'uui-disabled',

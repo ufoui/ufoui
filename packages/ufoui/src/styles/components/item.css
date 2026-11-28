@@ -88,46 +88,63 @@
     min-height: 40px;
 }
 
-.uui-item.uui-lines-1 > .uui-item-content,
-.uui-item.uui-lines-2 > .uui-item-content {
+.uui-item.uui-extra-small > .uui-item-content,
+.uui-item.uui-small > .uui-item-content,
+.uui-item.uui-medium > .uui-item-content,
+.uui-item.uui-large > .uui-item-content,
+.uui-item.uui-extra-large > .uui-item-content {
     min-height: 0;
     overflow: hidden;
 }
 
-.uui-item.uui-lines-1 > .uui-item-content {
+.uui-item.uui-extra-small > .uui-item-content {
+    height: 32px;
+}
+
+.uui-item.uui-small > .uui-item-content {
     height: 40px;
 }
 
-.uui-item.uui-lines-2 > .uui-item-content {
+.uui-item.uui-medium > .uui-item-content {
     height: 56px;
 }
 
-.uui-item.uui-lines-3 > .uui-item-content {
+.uui-item.uui-large > .uui-item-content {
     height: 64px;
-    overflow: hidden;
 }
 
-.uui-item.uui-lines-1 .uui-item-description {
+.uui-item.uui-extra-large > .uui-item-content {
+    height: 72px;
+}
+
+.uui-item.uui-extra-small .uui-item-description,
+.uui-item.uui-small .uui-item-description {
     display: none;
 }
 
-.uui-item.uui-lines-1 .uui-item-overline,
-.uui-item.uui-lines-2 .uui-item-overline,
-.uui-item.uui-lines-2 .uui-item-description {
+.uui-item.uui-extra-small .uui-item-overline,
+.uui-item.uui-small .uui-item-overline,
+.uui-item.uui-medium .uui-item-overline,
+.uui-item.uui-medium .uui-item-description {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.uui-item.uui-lines-3 .uui-item-description {
+.uui-item.uui-large .uui-item-description,
+.uui-item.uui-extra-large .uui-item-description {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     overflow: hidden;
 }
 
-.uui-item.uui-lines-3 .uui-item-overline ~ .uui-item-description {
+.uui-item.uui-large .uui-item-overline ~ .uui-item-description {
     -webkit-line-clamp: 1;
+}
+
+.uui-item.uui-extra-large .uui-item-description {
+    -webkit-line-clamp: 3;
 }
 
 .uui-item-label {

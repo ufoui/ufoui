@@ -14,6 +14,7 @@ import {
     ElementDensity,
     ElementElevation,
     ElementShape,
+    ElementSize,
     Flex,
     H1,
     H2,
@@ -75,6 +76,7 @@ export const TestPage = () => {
     const [elevation, setElevation] = useState<ElementElevation | null>(null);
     const [border, setBorder] = useState<ElementBorder | null>(null);
     const [borderColor, setBorderColor] = useState<BorderColor | null>(null);
+    const [size, setSize] = useState<ElementSize | null>(null);
     const [selected, setSelected] = useState('Inbox');
 
     const renderItems = () =>
@@ -85,6 +87,7 @@ export const TestPage = () => {
                 key={row.label}
                 label={row.label}
                 leading={row.type === 'checkbox' ? row.checked && CheckIcon : row.icon}
+                size={size ?? undefined}
                 trailing={toTrailing(row)}
                 value={row.type === 'option' ? row.label : undefined}
             />,
@@ -180,15 +183,17 @@ export const TestPage = () => {
                     borderColor={borderColor}
                     density={density}
                     elevation={elevation}
-                    onChange={({ border: bd, borderColor: bc, density: dn, elevation: el, shape: sp, surfaceColor: sc }) => {
+                    onChange={({ border: bd, borderColor: bc, density: dn, elevation: el, shape: sp, size: sz, surfaceColor: sc }) => {
                         setColor(sc ?? null);
                         setBorder(bd ?? null);
                         setBorderColor(bc ?? null);
                         setDensity(dn ?? null);
                         setElevation(el ?? null);
                         setShape(sp ?? null);
+                        setSize(sz ?? null);
                     }}
                     shape={shape}
+                    size={size}
                     surfaceColor={color}
                 />
             </Aside>

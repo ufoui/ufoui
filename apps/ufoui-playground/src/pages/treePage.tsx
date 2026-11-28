@@ -11,10 +11,10 @@ import {
     ElementDensity,
     ElementElevation,
     ElementShape,
+    ElementSize,
     Flex,
     H1,
     H2,
-    ItemLines,
     ListSelection,
     ListSelectionMarker,
     ListSelectionScroll,
@@ -43,7 +43,7 @@ export const TreePage = () => {
     const [draggable, setDraggable] = useState<boolean | null>(null);
     const [disabled, setDisabled] = useState<boolean | null>(null);
     const [fluidMarker, setFluidMarker] = useState<boolean | null>(null);
-    const [lines, setLines] = useState<ItemLines | null>(null);
+    const [size, setSize] = useState<ElementSize | null>(null);
 
     const shared = {
         border: border ?? undefined,
@@ -65,35 +65,35 @@ export const TreePage = () => {
     };
 
     const items = [
-        <TreeItem key="inbox" label="Inbox" leading={<MdInbox />} lines={lines ?? undefined} value="nested-inbox" />,
-        <TreeItem key="starred" label="Starred" leading={<MdStar />} lines={lines ?? undefined} value="nested-starred" />,
-        <TreeItem key="settings" label="Settings" leading={<MdSettings />} lines={lines ?? undefined} value="nested-settings" />,
+        <TreeItem key="inbox" label="Inbox" leading={<MdInbox />} size={size ?? undefined} value="nested-inbox" />,
+        <TreeItem key="starred" label="Starred" leading={<MdStar />} size={size ?? undefined} value="nested-starred" />,
+        <TreeItem key="settings" label="Settings" leading={<MdSettings />} size={size ?? undefined} value="nested-settings" />,
         <Divider key="divider" />,
-        <TreeItem defaultOpen description="Single level" key="projects" label="Projects" leading={<MdFolder />} lines={lines ?? undefined}>
-            <TreeItem label="Alpha" lines={lines ?? undefined} value="nested-alpha" />
-            <TreeItem label="Beta" lines={lines ?? undefined} value="nested-beta" />
-            <TreeItem label="Gamma" lines={lines ?? undefined} value="nested-gamma" />
+        <TreeItem defaultOpen description="Single level" key="projects" label="Projects" leading={<MdFolder />} size={size ?? undefined}>
+            <TreeItem label="Alpha" size={size ?? undefined} value="nested-alpha" />
+            <TreeItem label="Beta" size={size ?? undefined} value="nested-beta" />
+            <TreeItem label="Gamma" size={size ?? undefined} value="nested-gamma" />
         </TreeItem>,
-        <TreeItem description="Two levels" key="workspace" label="Workspace" leading={<MdFolder />} lines={lines ?? undefined}>
-            <TreeItem label="Overview" lines={lines ?? undefined} value="nested-ws-overview" />
-            <TreeItem label="Team" leading={<MdPerson />} lines={lines ?? undefined}>
-                <TreeItem label="Anna" lines={lines ?? undefined} value="nested-ws-anna" />
-                <TreeItem label="Marek" lines={lines ?? undefined} value="nested-ws-marek" />
+        <TreeItem description="Two levels" key="workspace" label="Workspace" leading={<MdFolder />} size={size ?? undefined}>
+            <TreeItem label="Overview" size={size ?? undefined} value="nested-ws-overview" />
+            <TreeItem label="Team" leading={<MdPerson />} size={size ?? undefined}>
+                <TreeItem label="Anna" size={size ?? undefined} value="nested-ws-anna" />
+                <TreeItem label="Marek" size={size ?? undefined} value="nested-ws-marek" />
             </TreeItem>
         </TreeItem>,
-        <TreeItem description="Two levels" key="media" label="Media" leading={<MdFolder />} lines={lines ?? undefined}>
-            <TreeItem label="Images" leading={<MdImage />} lines={lines ?? undefined}>
-                <TreeItem label="Cover.png" lines={lines ?? undefined} value="nested-media-cover" />
-                <TreeItem label="Hero.jpg" lines={lines ?? undefined} value="nested-media-hero" />
+        <TreeItem description="Two levels" key="media" label="Media" leading={<MdFolder />} size={size ?? undefined}>
+            <TreeItem label="Images" leading={<MdImage />} size={size ?? undefined}>
+                <TreeItem label="Cover.png" size={size ?? undefined} value="nested-media-cover" />
+                <TreeItem label="Hero.jpg" size={size ?? undefined} value="nested-media-hero" />
             </TreeItem>
-            <TreeItem label="Archive" lines={lines ?? undefined} value="nested-media-archive" />
+            <TreeItem label="Archive" size={size ?? undefined} value="nested-media-archive" />
         </TreeItem>,
-        <TreeItem description="No icons" key="documents" label="Documents" lines={lines ?? undefined}>
-            <TreeItem label="Drafts" lines={lines ?? undefined}>
-                <TreeItem label="Notes.txt" lines={lines ?? undefined} value="nested-docs-notes" />
-                <TreeItem label="Plan.md" lines={lines ?? undefined} value="nested-docs-plan" />
+        <TreeItem description="No icons" key="documents" label="Documents" size={size ?? undefined}>
+            <TreeItem label="Drafts" size={size ?? undefined}>
+                <TreeItem label="Notes.txt" size={size ?? undefined} value="nested-docs-notes" />
+                <TreeItem label="Plan.md" size={size ?? undefined} value="nested-docs-plan" />
             </TreeItem>
-            <TreeItem label="Report.pdf" lines={lines ?? undefined} value="nested-docs-report" />
+            <TreeItem label="Report.pdf" size={size ?? undefined} value="nested-docs-report" />
         </TreeItem>,
     ];
 
@@ -124,7 +124,6 @@ export const TreePage = () => {
                     draggable={draggable}
                     elevation={elevation}
                     fluidMarker={fluidMarker}
-                    lines={lines}
                     onChange={({
                         surfaceColor: sc,
                         elevation: el,
@@ -141,7 +140,7 @@ export const TreePage = () => {
                         selectionSlot: slot,
                         draggable: drag,
                         fluidMarker: fluid,
-                        lines: ln,
+                        size: sz,
                     }) => {
                         setColor(sc ?? null);
                         setShape(sp ?? null);
@@ -158,7 +157,7 @@ export const TreePage = () => {
                         setSelectionSlot(slot ?? null);
                         setDraggable(drag ?? null);
                         setFluidMarker(fluid ?? null);
-                        setLines(ln ?? null);
+                        setSize(sz ?? null);
                     }}
                     selectedShape={selectedShape}
                     selectedSurfaceColor={selectedColor}
@@ -167,6 +166,7 @@ export const TreePage = () => {
                     selectionScroll={selectionScroll}
                     selectionSlot={selectionSlot}
                     shape={shape}
+                    size={size}
                     surfaceColor={color}
                 />
             </Aside>
