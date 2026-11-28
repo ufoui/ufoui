@@ -1,3 +1,12 @@
+.uui-item.uui-menu-item2 {
+    column-gap: 12px;
+    padding-inline: 12px;
+}
+
+.uui-item.uui-menu-item2.uui-expressive {
+    column-gap: 8px;
+}
+
 .uui-item.uui-menu-item2 .uui-trailing {
     font-size: var(--uui-font-body-large-size);
     line-height: var(--uui-font-body-large-line);
@@ -18,4 +27,12 @@
     line-height: var(--uui-font-body-small-line);
     font-weight: var(--uui-font-body-small-weight);
     letter-spacing: var(--uui-font-body-small-track);
+}
+
+.uui-item.uui-menu-item2 .uui-item-label,
+.uui-item.uui-menu-item2 .uui-item-description {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }

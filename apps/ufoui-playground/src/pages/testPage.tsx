@@ -56,7 +56,7 @@ const rows: Row[] = [
     { label: 'Show rulers', type: 'checkbox' },
     { label: 'Share', icon: <MdShare />, description: 'Send a link to this document', submenu: true },
     { label: 'Open in new window', endIcon: <MdOpenInNew /> },
-    { label: 'Very long label that does not fit into the menu width', description: 'And a long description too' },
+    { label: 'Very long label that does not fit into the menu width', description: 'And a long description that does not fit into the menu width either' },
 ];
 
 const toTrailing = ({ shortcut, badge, endIcon, submenu }: Row) =>
