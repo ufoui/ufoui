@@ -197,7 +197,7 @@ export const ListPage = () => {
                 />
             ) : value === 'figma-supporting' ? (
                 <ListItem
-                    description="Supporting line text lorem ipsum dolor sit amet, consectetur."
+                    description="Supporting line text lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris."
                     key={value}
                     label="List item"
                     lines={lines ?? undefined}
