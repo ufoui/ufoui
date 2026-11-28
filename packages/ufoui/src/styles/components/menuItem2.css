@@ -1,5 +1,21 @@
-.uui-item.uui-menu-item2 {
+.uui-item.uui-menu-item2 .uui-trailing {
+    font-size: var(--uui-font-body-large-size);
+    line-height: var(--uui-font-body-large-line);
+    font-weight: var(--uui-font-body-large-weight);
+    letter-spacing: var(--uui-font-body-large-track);
 }
 
-.uui-item.uui-menu-item2.uui-expressive {
+.uui-item.uui-menu-item2.uui-expressive .uui-item-label,
+.uui-item.uui-menu-item2.uui-expressive .uui-trailing {
+    font-size: var(--uui-font-label-large-size);
+    line-height: var(--uui-font-label-large-line);
+    font-weight: var(--uui-font-label-large-weight);
+    letter-spacing: var(--uui-font-label-large-track);
+}
+
+.uui-item.uui-menu-item2.uui-expressive .uui-item-description {
+    font-size: var(--uui-font-body-small-size);
+    line-height: var(--uui-font-body-small-line);
+    font-weight: var(--uui-font-body-small-weight);
+    letter-spacing: var(--uui-font-body-small-track);
 }

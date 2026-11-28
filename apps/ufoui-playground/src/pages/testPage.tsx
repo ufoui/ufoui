@@ -121,7 +121,7 @@ export const TestPage = () => {
     const renderVariant = (variant: MenuVariant) => (
         <Section alignItems="start" gap={12}>
             <H2>{variant === 'expressive' ? 'Expressive' : 'Baseline'}</H2>
-            <Flex alignItems="start" gap={24}>
+            <Flex alignItems="start" gap={24} wrap>
                 <Section alignItems="start" gap={8}>
                     <H3>MenuItem2</H3>
                     <List
@@ -168,8 +168,10 @@ export const TestPage = () => {
             <Content direction="col" gap={24} grow p={16}>
                 <H1>Test</H1>
                 <P>Temporary page: visual migration MenuItem → Item. Selected: {selected}</P>
-                {renderVariant('baseline')}
-                {renderVariant('expressive')}
+                <Flex alignItems="start" gap={48} wrap>
+                    {renderVariant('baseline')}
+                    {renderVariant('expressive')}
+                </Flex>
             </Content>
 
             <Aside>
