@@ -5,13 +5,13 @@
     align-items: center;
     column-gap: 16px;
     padding-inline: 16px;
-    min-height: 56px;
     flex-shrink: 0;
     cursor: pointer;
     touch-action: manipulation;
     transition: background-color 180ms cubic-bezier(0.2, 0, 0, 1);
     /*transition: border-radius var(--uui-duration, 220ms) ease;*/
     --uui-focus-ring-inset: 3px;
+    --uui-item-space: 12px;
     --uui-corner-round: var(--uui-corner-large);
     --uui-corner-rounded: var(--uui-corner-small);
     --uui-corner-smooth: var(--uui-corner-extra-small);
@@ -28,11 +28,11 @@
 /*}*/
 
 .uui-item.uui-compact {
-    min-height: 48px;
+    --uui-item-space: 8px;
 }
 
 .uui-item.uui-dense {
-    min-height: 40px;
+    --uui-item-space: 4px;
 }
 
 .uui-item.uui-expressive {
@@ -89,7 +89,23 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-block: 4px;
+    min-height: 40px;
+    margin-block: var(--uui-item-space);
+}
+
+.uui-item.uui-lines-1 > .uui-item-content,
+.uui-item.uui-lines-2 > .uui-item-content {
+    min-height: 0;
+    margin-block: calc(var(--uui-item-space) - 4px);
+    overflow: hidden;
+}
+
+.uui-item.uui-lines-1 > .uui-item-content {
+    height: 40px;
+}
+
+.uui-item.uui-lines-2 > .uui-item-content {
+    height: 56px;
 }
 
 .uui-item-label {

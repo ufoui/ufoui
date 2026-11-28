@@ -38,6 +38,8 @@ export type ItemVariant = 'baseline' | 'expressive';
 
 export type ItemMedia = 'image' | 'video';
 
+export type ItemLines = 1 | 2 | 'auto';
+
 /**
  * Props for the {@link ListItem}, {@link Option} and {@link TreeItem} components.
  *
@@ -70,6 +72,9 @@ export interface ItemProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'o
 
     /** Primary label text. */
     label?: string;
+
+    /** Text lines the item is sized for: fixed height for `1` and `2`, growing and top-aligned for `'auto'`. Default: 'auto' */
+    lines?: ItemLines;
 
     /** Type of media placed in the item slots. Adjusts their vertical padding. */
     media?: ItemMedia;
@@ -148,6 +153,7 @@ export const Item = forwardRef<HTMLDivElement, ItemProps>(
             content,
             leading,
             trailing,
+            lines,
             media,
             value,
             disabled,
@@ -317,6 +323,7 @@ export const Item = forwardRef<HTMLDivElement, ItemProps>(
                         finalEffects.focus?.includes('overlay') && 'uui-focus-overlay',
                         finalEffects.hover?.includes('overlay') && 'uui-hover-overlay',
                         finalEffects.pressed?.includes('overlay') && 'uui-pressed-overlay',
+                        lines && lines !== 'auto' && `uui-lines-${lines}`,
                         media && `uui-media-${media}`,
                         selected && 'uui-selected',
                         finalDisabled && 'uui-disabled',

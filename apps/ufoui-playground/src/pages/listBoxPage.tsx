@@ -13,6 +13,7 @@ import {
     Flex,
     H1,
     H2,
+    ItemLines,
     List,
     ListSelection,
     ListSelectionMarker,
@@ -42,6 +43,7 @@ export const ListBoxPage = () => {
     const [draggable, setDraggable] = useState<boolean | null>(null);
     const [disabled, setDisabled] = useState<boolean | null>(null);
     const [fluidMarker, setFluidMarker] = useState<boolean | null>(null);
+    const [lines, setLines] = useState<ItemLines | null>(null);
 
     const [selected, setSelected] = useState<string[]>(['inbox']);
 
@@ -83,18 +85,19 @@ export const ListBoxPage = () => {
     );
 
     const options = [
-        <Option description="12 unread" key="inbox" label="Inbox" leading={<MdInbox />} value="inbox" />,
-        <Option description="Favorites" key="starred" label="Starred" leading={<MdStar />} value="starred" />,
+        <Option description="12 unread" key="inbox" label="Inbox" leading={<MdInbox />} lines={lines ?? undefined} value="inbox" />,
+        <Option description="Favorites" key="starred" label="Starred" leading={<MdStar />} lines={lines ?? undefined} value="starred" />,
         <Option
             description="System settings"
             key="settings"
             label="Settings"
             leading={<MdSettings />}
+            lines={lines ?? undefined}
             value="settings"
         />,
-        <Option description="Archived items" key="archive" label="Archive" value="archive" />,
-        <Option description="Disabled example" disabled key="billing" label="Billing" value="billing" />,
-        <Option description="User profile" key="profile" label="Profile" value="profile" />,
+        <Option description="Archived items" key="archive" label="Archive" lines={lines ?? undefined} value="archive" />,
+        <Option description="Disabled example" disabled key="billing" label="Billing" lines={lines ?? undefined} value="billing" />,
+        <Option description="User profile" key="profile" label="Profile" lines={lines ?? undefined} value="profile" />,
     ];
 
     return (
@@ -140,6 +143,7 @@ export const ListBoxPage = () => {
                     draggable={draggable}
                     elevation={elevation}
                     fluidMarker={fluidMarker}
+                    lines={lines}
                     onChange={({
                         surfaceColor: sc,
                         elevation: el,
@@ -156,6 +160,7 @@ export const ListBoxPage = () => {
                         selectionSlot: slot,
                         draggable: drag,
                         fluidMarker: fluid,
+                        lines: ln,
                     }) => {
                         setColor(sc ?? null);
                         setShape(sp ?? null);
@@ -172,6 +177,7 @@ export const ListBoxPage = () => {
                         setSelectionSlot(slot ?? null);
                         setDraggable(drag ?? null);
                         setFluidMarker(fluid ?? null);
+                        setLines(ln ?? null);
                     }}
                     selectedShape={selectedShape}
                     selectedSurfaceColor={selectedColor}

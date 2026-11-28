@@ -16,6 +16,7 @@ import {
     Flex,
     H1,
     H2,
+    ItemLines,
     List,
     ListItem,
     ListSelection,
@@ -59,6 +60,7 @@ export const ListPage = () => {
     const [draggable, setDraggable] = useState<boolean | null>(null);
     const [disabled, setDisabled] = useState<boolean | null>(null);
     const [fluidMarker, setFluidMarker] = useState<boolean | null>(null);
+    const [lines, setLines] = useState<ItemLines | null>(null);
 
     const [checked, setChecked] = useState<Record<string, boolean>>({});
     const [selected, setSelected] = useState<string[]>(['item-20']);
@@ -130,6 +132,7 @@ export const ListPage = () => {
                     key={value}
                     label={`Starred ${i + 1}`}
                     leading={<MdInbox />}
+                    lines={lines ?? undefined}
                     onClick={() => {
                         setChecked(prev => ({
                             ...prev,
@@ -149,6 +152,7 @@ export const ListPage = () => {
                     key={value}
                     label={`Folder ${i - 9}`}
                     leading={<MdFolder />}
+                    lines={lines ?? undefined}
                     value={value}
                 />
             );
@@ -160,6 +164,7 @@ export const ListPage = () => {
                 key={value}
                 label={`Option ${i - 19}`}
                 leading={<MdSettings />}
+                lines={lines ?? undefined}
                 trailing={
                     i % 5 === 0 ? (
                         <Status color="error" label="New" />
@@ -186,6 +191,7 @@ export const ListPage = () => {
                     key={value}
                     label="List item"
                     leading={videoThumbnail}
+                    lines={lines ?? undefined}
                     media="video"
                     value={value}
                 />
@@ -194,6 +200,7 @@ export const ListPage = () => {
                     description="Supporting line text lorem ipsum dolor sit amet, consectetur."
                     key={value}
                     label="List item"
+                    lines={lines ?? undefined}
                     trailing={
                         <Span>
                             100+
@@ -207,6 +214,7 @@ export const ListPage = () => {
                     key={value}
                     label="List item"
                     leading={<MdPerson />}
+                    lines={lines ?? undefined}
                     trailing={
                         <Span>
                             100+
@@ -215,35 +223,37 @@ export const ListPage = () => {
                     value={value}
                 />
             ) : value === 'figma-icon' ? (
-                <ListItem key={value} label="List item" leading={<MdPerson />} value={value} />
+                <ListItem key={value} label="List item" leading={<MdPerson />} lines={lines ?? undefined} value={value} />
             ) : value === 'figma-rating' ? (
-                <ListItem key={value} label="List item" trailing={<Rating defaultValue={4} readOnly size="extraSmall" />} value={value} />
+                <ListItem key={value} label="List item" lines={lines ?? undefined} trailing={<Rating defaultValue={4} readOnly size="extraSmall" />} value={value} />
             ) : value === 'figma-avatar' ? (
-                <ListItem key={value} label="List item" leading={<Avatar name="Anna" />} value={value} />
+                <ListItem key={value} label="List item" leading={<Avatar name="Anna" />} lines={lines ?? undefined} value={value} />
             ) : value === 'figma-checkbox' ? (
-                <ListItem key={value} label="List item" value={value} />
+                <ListItem key={value} label="List item" lines={lines ?? undefined} value={value} />
             ) : value === 'figma-radio' ? (
-                <ListItem key={value} label="List item" trailing={<MdSettings />} value={value} />
+                <ListItem key={value} label="List item" lines={lines ?? undefined} trailing={<MdSettings />} value={value} />
             ) : value === 'figma-image' ? (
-                <ListItem key={value} label="Image item" leading={imageThumbnail} media="image" value={value} />
+                <ListItem key={value} label="Image item" leading={imageThumbnail} lines={lines ?? undefined} media="image" value={value} />
             ) : value === 'figma-wide-image' ? (
-                <ListItem key={value} label="Video item" leading={videoThumbnail} media="video" value={value} />
+                <ListItem key={value} label="Video item" leading={videoThumbnail} lines={lines ?? undefined} media="video" value={value} />
             ) : value === 'figma-wide-image-2' ? (
                 <ListItem
                     key={value}
                     label="Large Video item"
                     leading={largeVideoThumbnail}
+                    lines={lines ?? undefined}
                     media="video"
                     value={value}
                 />
             ) : value === 'figma-text' ? (
-                <ListItem key={value} label="List item" value={value} />
+                <ListItem key={value} label="List item" lines={lines ?? undefined} value={value} />
             ) : value === 'figma-text-divider-1' ? (
                 <ListItem
                     description="Supporting line text"
                     key={value}
                     label="List item"
                     leading={<MdFolder />}
+                    lines={lines ?? undefined}
                     overline="Overline"
                     trailing={<MdStarBorder />}
                     value={value}
@@ -256,6 +266,7 @@ export const ListPage = () => {
                     key={value}
                     label="Custom content slot demo"
                     leading={<MdPerson />}
+                    lines={lines ?? undefined}
                     trailing={<MdSettings />}
                     value={value}
                 />
@@ -264,6 +275,7 @@ export const ListPage = () => {
                     key={value}
                     label="List item"
                     leading={<MdInbox />}
+                    lines={lines ?? undefined}
                     overline="Overline"
                     trailing={<MdStar />}
                     value={value}
@@ -293,6 +305,7 @@ export const ListPage = () => {
                                     key={i}
                                     label={`Item ${i + 1}`}
                                     leading={<MdInbox />}
+                                    lines={lines ?? undefined}
                                     value={`baseline-${i}`}
                                 />
                             ))}
@@ -306,6 +319,7 @@ export const ListPage = () => {
                                     key={i}
                                     label={`Item ${i + 1}`}
                                     leading={<MdInbox />}
+                                    lines={lines ?? undefined}
                                     value={`expressive-${i}`}
                                 />
                             ))}
@@ -407,6 +421,7 @@ export const ListPage = () => {
                     draggable={draggable}
                     elevation={elevation}
                     fluidMarker={fluidMarker}
+                    lines={lines}
                     onChange={({
                         surfaceColor: sc,
                         elevation: el,
@@ -423,6 +438,7 @@ export const ListPage = () => {
                         selectionSlot: slot,
                         draggable: drag,
                         fluidMarker: fluid,
+                        lines: ln,
                     }) => {
                         setColor(sc ?? null);
                         setShape(sp ?? null);
@@ -439,6 +455,7 @@ export const ListPage = () => {
                         setSelectionSlot(slot ?? null);
                         setDraggable(drag ?? null);
                         setFluidMarker(fluid ?? null);
+                        setLines(ln ?? null);
                     }}
                     selectedShape={selectedShape}
                     selectedSurfaceColor={selectedColor}
