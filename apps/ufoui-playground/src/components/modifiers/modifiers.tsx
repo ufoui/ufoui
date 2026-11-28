@@ -1216,6 +1216,7 @@ export const Modifiers = ({ onChange, ...props }: ButtonModifiersProps) => {
                         <option value="">Default (auto)</option>
                         <option value="1">1</option>
                         <option value="2">2</option>
+                        <option value="3">3</option>
                         <option value="auto">Auto</option>
                     </select>
                 </>

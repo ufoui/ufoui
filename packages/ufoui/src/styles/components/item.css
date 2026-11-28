@@ -108,6 +108,11 @@
     height: 56px;
 }
 
+.uui-item.uui-lines-3 > .uui-item-content {
+    height: 64px;
+    overflow: hidden;
+}
+
 .uui-item-label {
     min-width: 0;
     overflow: hidden;

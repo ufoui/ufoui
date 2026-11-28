@@ -38,7 +38,7 @@ export type ItemVariant = 'baseline' | 'expressive';
 
 export type ItemMedia = 'image' | 'video';
 
-export type ItemLines = 1 | 2 | 'auto';
+export type ItemLines = 1 | 2 | 3 | 'auto';
 
 /**
  * Props for the {@link ListItem}, {@link Option} and {@link TreeItem} components.
@@ -73,7 +73,7 @@ export interface ItemProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'o
     /** Primary label text. */
     label?: string;
 
-    /** Text lines the item is sized for: fixed height for `1` and `2`, growing and top-aligned for `'auto'`. Default: 'auto' */
+    /** Text lines the item is sized for: fixed height for `1`, `2` and `3`, growing for `'auto'`. Default: 'auto' */
     lines?: ItemLines;
 
     /** Type of media placed in the item slots. Adjusts their vertical padding. */
