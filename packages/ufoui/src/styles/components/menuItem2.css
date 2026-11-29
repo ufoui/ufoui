@@ -7,6 +7,21 @@
     column-gap: 8px;
 }
 
+.uui-item.uui-menu-item2.uui-auto {
+    --uui-item-height: 40px;
+}
+
+.uui-item.uui-menu-item2.uui-auto.uui-expressive {
+    --uui-item-height: 36px;
+    padding-block: calc(var(--uui-item-space) / 2);
+}
+
+.uui-item.uui-menu-item2.uui-auto > .uui-item-content {
+    height: var(--uui-item-height);
+    min-height: 0;
+    overflow: hidden;
+}
+
 .uui-item.uui-menu-item2 .uui-trailing {
     font-size: var(--uui-font-body-large-size);
     line-height: var(--uui-font-body-large-line);

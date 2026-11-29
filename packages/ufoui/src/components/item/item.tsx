@@ -323,7 +323,7 @@ export const Item = forwardRef<HTMLDivElement, ItemProps>(
                         finalEffects.focus?.includes('overlay') && 'uui-focus-overlay',
                         finalEffects.hover?.includes('overlay') && 'uui-hover-overlay',
                         finalEffects.pressed?.includes('overlay') && 'uui-pressed-overlay',
-                        getSizeClass(size ?? config?.size),
+                        getSizeClass(size ?? config?.size) || 'uui-auto',
                         media && `uui-media-${media}`,
                         selected && 'uui-selected',
                         finalDisabled && 'uui-disabled',
