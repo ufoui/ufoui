@@ -25,8 +25,10 @@ import {
     MenuItem2,
     MenuItemType,
     MenuVariant,
+    Option,
     P,
     Section,
+    Select,
     SurfaceColor,
 } from '@ufoui/core';
 
@@ -93,6 +95,19 @@ export const TestPage = () => {
             />,
             row.divider && <Divider key={`${row.label}-divider`} />,
         ]);
+
+    const renderOptions = () =>
+        rows.map(row => (
+            <Option
+                description={row.description}
+                disabled={row.disabled}
+                key={row.label}
+                label={row.label}
+                leading={row.icon}
+                size={size ?? undefined}
+                value={row.label}
+            />
+        ));
 
     const renderMenuItems = () =>
         rows.flatMap(row => [
@@ -174,6 +189,17 @@ export const TestPage = () => {
                 <Flex alignItems="start" gap={48} wrap>
                     {renderVariant('baseline')}
                     {renderVariant('expressive')}
+                </Flex>
+                <Flex alignItems="start" gap={24} wrap>
+                    <Select density={density ?? undefined} filled label="Filled">
+                        {renderOptions()}
+                    </Select>
+                    <Select density={density ?? undefined} label="Outlined" outlined>
+                        {renderOptions()}
+                    </Select>
+                    <Select classic density={density ?? undefined} label="Classic">
+                        {renderOptions()}
+                    </Select>
                 </Flex>
             </Content>
 

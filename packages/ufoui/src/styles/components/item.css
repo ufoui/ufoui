@@ -88,33 +88,40 @@
     min-height: 40px;
 }
 
+.uui-item.uui-extra-small {
+    --uui-item-height: 32px;
+}
+
+.uui-item.uui-small {
+    --uui-item-height: 40px;
+}
+
+.uui-item.uui-medium {
+    --uui-item-height: 56px;
+}
+
+.uui-item.uui-large {
+    --uui-item-height: 64px;
+}
+
+.uui-item.uui-extra-large {
+    --uui-item-height: 84px;
+}
+
 .uui-item.uui-extra-small > .uui-item-content,
 .uui-item.uui-small > .uui-item-content,
 .uui-item.uui-medium > .uui-item-content,
 .uui-item.uui-large > .uui-item-content,
 .uui-item.uui-extra-large > .uui-item-content {
+    height: var(--uui-item-height);
     min-height: 0;
     overflow: hidden;
 }
 
-.uui-item.uui-extra-small > .uui-item-content {
-    height: 32px;
-}
-
-.uui-item.uui-small > .uui-item-content {
-    height: 40px;
-}
-
-.uui-item.uui-medium > .uui-item-content {
-    height: 56px;
-}
-
-.uui-item.uui-large > .uui-item-content {
-    height: 64px;
-}
-
-.uui-item.uui-extra-large > .uui-item-content {
-    height: 72px;
+.uui-item > .uui-leading,
+.uui-item > .uui-trailing {
+    max-height: var(--uui-item-height);
+    overflow-y: clip;
 }
 
 .uui-item.uui-extra-small .uui-item-description,

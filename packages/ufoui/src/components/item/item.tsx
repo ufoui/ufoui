@@ -97,7 +97,7 @@ export interface ItemProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'o
     /** Corner shape of the item. Overrides the value provided by the parent `List`. */
     shape?: ElementShape;
 
-    /** Fixed item height that also limits the visible text lines. Default: none (height grows with content) */
+    /** Fixed item height that also limits the visible text lines. Overrides the value provided by the parent `List`. */
     size?: ElementSize;
 
     /** Trailing slot content. */
@@ -323,7 +323,7 @@ export const Item = forwardRef<HTMLDivElement, ItemProps>(
                         finalEffects.focus?.includes('overlay') && 'uui-focus-overlay',
                         finalEffects.hover?.includes('overlay') && 'uui-hover-overlay',
                         finalEffects.pressed?.includes('overlay') && 'uui-pressed-overlay',
-                        getSizeClass(size),
+                        getSizeClass(size ?? config?.size),
                         media && `uui-media-${media}`,
                         selected && 'uui-selected',
                         finalDisabled && 'uui-disabled',

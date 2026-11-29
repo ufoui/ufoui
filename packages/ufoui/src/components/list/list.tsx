@@ -9,6 +9,7 @@ import {
     ElementDensity,
     ElementEffects,
     ElementShape,
+    ElementSize,
     getOnColorName,
     SurfaceColor,
 } from '../../utils';
@@ -65,6 +66,9 @@ export interface ListConfig {
 
     /** Corner shape, shared with the child items. */
     shape?: ElementShape;
+
+    /** Fixed item height, shared with the child items. */
+    size?: ElementSize;
 
     type: ListType;
 
@@ -129,6 +133,9 @@ export interface ListProps extends Omit<BoxBaseProps, 'type' | 'onChange' | 'dra
     /** Slot holding the selection marker, shared by all child items. */
     selectionSlot?: ListSelectionSlot;
 
+    /** Fixed height of all child items that also limits their visible text lines. Default: none (height grows with content) */
+    size?: ElementSize;
+
     /** ARIA role family applied to the list and to its child items. */
     type?: ListType;
 
@@ -177,6 +184,7 @@ export const List = ({
     effects,
     fluidMarker,
     shape,
+    size,
     variant,
     ...props
 }: ListProps) => {
@@ -206,6 +214,7 @@ export const List = ({
         selectionMarker,
         selectionSlot,
         shape,
+        size,
         type,
         variant,
     };
