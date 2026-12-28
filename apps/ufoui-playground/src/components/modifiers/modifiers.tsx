@@ -95,7 +95,7 @@ type ButtonModifiersProps = {
         labelFont?: ElementFont | null;
         readOnly?: boolean | null;
         required?: boolean | null;
-        selectedColor?: SemanticColor | null;
+        selectedColor?: BaseColor | null;
         selectedShape?: ElementShape | null;
         selectedSurfaceColor?: SurfaceColor | null;
         selection?: ListSelection | null;
@@ -117,7 +117,7 @@ type ButtonModifiersProps = {
     }) => void;
     readOnly?: boolean | null;
     required?: boolean | null;
-    selectedColor?: SemanticColor | null;
+    selectedColor?: BaseColor | null;
     selectedShape?: ElementShape | null;
     selectedSurfaceColor?: SurfaceColor | null;
     selection?: ListSelection | null;
@@ -289,12 +289,12 @@ export const Modifiers = ({ onChange, ...props }: ButtonModifiersProps) => {
                         onChange={e => {
                             onChange({
                                 ...props,
-                                selectedColor: e.target.value === '' ? undefined : (e.target.value as SemanticColor),
+                                selectedColor: e.target.value === '' ? undefined : (e.target.value as BaseColor),
                             });
                         }}
                         value={selectedColor ?? ''}>
                         <option value="">Default</option>
-                        {getColorNames('semantic').map(c => (
+                        {getColorNames('base').map(c => (
                             <option key={c} value={c}>
                                 {c.charAt(0).toUpperCase() + c.slice(1)}
                             </option>

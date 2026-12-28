@@ -18,6 +18,7 @@ import {
     Article,
     Aside,
     Avatar,
+    BaseColor,
     BorderColor,
     ButtonBaseProps,
     Chip,
@@ -34,7 +35,6 @@ import {
     H1,
     H2,
     Section,
-    SemanticColor,
     Span,
     Stack,
 } from '@ufoui/core';
@@ -64,8 +64,8 @@ const ScrollingText = ({ text }: { text: string }) => (
 );
 
 export const ChipPage = () => {
-    const [color, setColor] = useState<SemanticColor | null>(null);
-    const [selectedColor, setSelectedColor] = useState<SemanticColor | null>(null);
+    const [color, setColor] = useState<BaseColor | null>(null);
+    const [selectedColor, setSelectedColor] = useState<BaseColor | null>(null);
     const [size, setSize] = useState<ElementSize | null>(null);
     const [shape, setShape] = useState<ElementShape | null>(null);
     const [selectedShape, setSelectedShape] = useState<ElementShape | null>(null);
@@ -325,12 +325,12 @@ export const ChipPage = () => {
                 <Modifiers
                     border={border}
                     borderColor={borderColor}
-                    color={color}
+                    baseColor={color}
                     density={density}
                     elevation={elevation}
                     font={font}
                     onChange={({
-                        color: cl,
+                        baseColor: cl,
                         selectedColor: sc,
                         size: sz,
                         shape: sp,

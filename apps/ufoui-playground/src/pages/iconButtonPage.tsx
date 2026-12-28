@@ -12,6 +12,7 @@ import { PiHouse } from 'react-icons/pi';
 
 import {
     Aside,
+    BaseColor,
     BorderColor,
     ButtonBaseProps,
     Div,
@@ -27,7 +28,6 @@ import {
     Grid,
     H1,
     IconButton,
-    SemanticColor,
     Span,
 } from '@ufoui/core';
 
@@ -60,8 +60,8 @@ export const IconButtonPage = () => {
     const [selectedShape, setSelectedShape] = useState<ElementShape | null>(null);
     const [border, setBorder] = useState<ElementBorder | null>(null);
     const [borderColor, setBorderColor] = useState<BorderColor | null>(null);
-    const [color, setColor] = useState<SemanticColor | null>(null);
-    const [selectedColor, setSelectedColor] = useState<SemanticColor | null>(null);
+    const [color, setColor] = useState<BaseColor | null>(null);
+    const [selectedColor, setSelectedColor] = useState<BaseColor | null>(null);
     const [elevation, setElevation] = useState<ElementElevation | null>(null);
     const [flat, setFlat] = useState<boolean | null>(false);
     const [shrink, setShrink] = useState<boolean | null>(false);
@@ -175,7 +175,7 @@ export const IconButtonPage = () => {
                             <IconButton
                                 {...shared}
                                 aria-label={b.color}
-                                color={b.color as SemanticColor}
+                                color={b.color as BaseColor}
                                 filled
                                 icon={b.icon}
                                 key={b.color}
@@ -298,7 +298,7 @@ export const IconButtonPage = () => {
                     <Modifiers
                         border={border}
                         borderColor={borderColor}
-                        color={color}
+                        baseColor={color}
                         density={density}
                         disabled={disabled}
                         elevation={elevation}
@@ -310,7 +310,7 @@ export const IconButtonPage = () => {
                             shape: sp,
                             border: bd,
                             borderColor: bc,
-                            color: cl,
+                            baseColor: cl,
                             elevation: el,
                             density: ds,
                             disabled: db,

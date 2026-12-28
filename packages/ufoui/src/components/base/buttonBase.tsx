@@ -1,6 +1,7 @@
 import React, { ElementType, forwardRef, ReactNode, useEffect, useRef, useState } from 'react';
 
 import {
+    BaseColor,
     BorderColor,
     cn,
     ControlStyle,
@@ -14,6 +15,7 @@ import {
     ElementShape,
     ElementSize,
     getBorderClass,
+    getColorRegistry,
     getDensityClass,
     getEffects,
     getElevationClass,
@@ -24,7 +26,6 @@ import {
     mergeRefs,
     PolymorphicComponent,
     PolymorphicProps,
-    SemanticColor,
     useUniqueId,
     WrapperProps,
 } from '../../utils';
@@ -68,8 +69,8 @@ export interface ButtonBaseOwnProps extends WrapperProps {
     /** Text block content, used when `content` is not set. */
     children?: ReactNode;
 
-    /** Semantic color theme. Default: primary */
-    color?: SemanticColor;
+    /** Color scheme for `filled`, `text` (semantic colors only) and toggle buttons. Default: primary */
+    color?: BaseColor;
 
     /** Text block content, rendered between the leading and trailing slots. */
     content?: ReactNode;
@@ -146,8 +147,8 @@ export interface ButtonBaseOwnProps extends WrapperProps {
     /** Controlled selected state for toggle buttons. */
     selected?: boolean;
 
-    /** Semantic color override when selected. */
-    selectedColor?: SemanticColor;
+    /** Color scheme override when selected. */
+    selectedColor?: BaseColor;
 
     /** Replaces `icon` while a toggle button is selected. */
     selectedIcon?: React.ReactElement;
@@ -431,9 +432,11 @@ export const ButtonBase = forwardRef<HTMLButtonElement, Omit<ButtonBaseProps, 'a
                 controlStyle.bg(color);
                 stateStyle.bg.on(color);
                 controlStyle.text.on(color);
-            } else if (finalVariant === 'text' || finalVariant === 'elevated') {
-                controlStyle.text(color);
-                stateStyle.bg(color);
+            } else if (finalVariant === 'text') {
+                if (color && getColorRegistry()[color]?.type === 'semantic') {
+                    controlStyle.text(color);
+                    stateStyle.bg(color);
+                }
             }
         };
 
